@@ -87,7 +87,6 @@ document.addEventListener("click", (e) => {
     if (e.target.classList.contains("delete-me")) {
         if (confirm("Are you sure to delete this?")) {
             const dataId = e.target.getAttribute("data-id");
-            console.log("Sending request to Back End");
             console.log(e.target.parentElement.parentElement);
             axios
                 .post("/delete-plan", { id: dataId })
@@ -104,21 +103,16 @@ document.addEventListener("click", (e) => {
     }
 
     if (e.target.classList.contains("completed-btn")) {
-        const reja =
-            e.target.parentElement.parentElement.querySelector(
-                "div p"
-            ).innerHTML;
         const completed =
             e.target.parentElement.parentElement.querySelector(
                 "div button"
             ).innerHTML;
         const new_completed = completed.trim() == "⬜" ? true : false;
 
-        // console.log();
         axios
             .post("/edit-plan", {
                 id: e.target.getAttribute("data-id"),
-                newData: reja,
+
                 newCompleted: new_completed,
             })
             .then((response) => {

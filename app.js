@@ -13,9 +13,17 @@ app.set("view engine", "ejs");
 
 app.post("/edit-plan", (req, res) => {
     const { id, newData, newCompleted } = req.body;
+    const update = {};
+    if (newData !== null && newData !== undefined) {
+        update.reja = newData;
+    }
+    if (newCompleted !== null && newCompleted !== undefined) {
+        update.completed = Boolean(newCompleted);
+    }
+
     db.collection("rejalar").findOneAndUpdate(
         { _id: new mongodb.ObjectId(id) },
-        { $set: { reja: newData, completed: newCompleted } },
+        { $set: update },
         (err, data) => {
             if (err) console.log("Data editing error:", err);
             else {
