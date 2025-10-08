@@ -60,6 +60,13 @@
                 </li>
                 <% }); %>
             </ul>
+            <% if (data.length) { %>
+            <button
+                class="action-btn delete-btn delete-all"
+                aria-label="Delete tasks"
+            >
+                🗑️ Clear All</button
+            ><% } %>
         </div>
 
         <script src="https://unpkg.com/axios/dist/axios.min.js"></script>

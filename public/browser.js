@@ -125,3 +125,18 @@ document.addEventListener("click", (e) => {
             });
     }
 });
+
+const deleteAllBtn = document.querySelector(".delete-all");
+deleteAllBtn.addEventListener("click", () => {
+    if (confirm("Are you sure to delete all plans?")) {
+        axios
+            .post("/delete-all", { delete_all: true })
+            .then((response) => {
+                alert(response.data.state);
+                document.getElementById("todoList").innerHTML = "";
+            })
+            .catch((err) => {
+                alert("Something went wrong. Please try again!");
+            });
+    }
+});

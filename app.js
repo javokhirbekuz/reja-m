@@ -11,6 +11,14 @@ app.use(express.urlencoded({ extended: true }));
 app.set("views", "views");
 app.set("view engine", "ejs");
 
+app.post("/delete-all", (req, res) => {
+    if (req.body.delete_all) {
+        db.collection("rejalar").deleteMany((err, data) => {
+            res.json({ state: "All plans have been deleted" });
+        });
+    }
+});
+
 app.post("/edit-plan", (req, res) => {
     const { id, newData, newCompleted } = req.body;
     const update = {};

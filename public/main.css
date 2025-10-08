@@ -253,6 +253,11 @@ h1 {
     background-color: #c0c0c0;
 }
 
+.delete-all {
+    background-color: rgb(255, 55, 0);
+    color: wheat;
+}
+
 @media (max-width: 480px) {
     .app-container {
         padding: var(--spacing-md);
