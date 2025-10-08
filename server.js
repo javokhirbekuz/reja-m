@@ -2,7 +2,7 @@ const http = require("http");
 const mongodb = require("mongodb");
 
 mongodb.connect(
-    "mongodb+srv://joe_db_user:QgOEI4kcIVeCO7Xi@cluster0.4lcww7v.mongodb.net/Reja-M?retryWrites=true&w=majority",
+    "mongodb+srv://j_d_u:QgOEI4kcIVeCO7Xi@cluster0.4lcww7v.mongodb.net/Reja-M",
     { useNewUrlParser: true, useUnifiedTopology: true },
     (err, client) => {
         if (err) console.log("Error: ", err);
