@@ -1,0 +1,17 @@
+{
+    "name": "reja-m",
+    "version": "1.0.0",
+    "description": "This is plan web app ",
+    "main": "server.js",
+    "scripts": {
+        "dev": "nodemon server.js",
+        "start": "node server.js"
+    },
+    "author": "JOE",
+    "license": "MIT",
+    "dependencies": {
+        "ejs": "^3.1.6",
+        "express": "^4.17.3",
+        "mongodb": "^3.2.6"
+    }
+}
